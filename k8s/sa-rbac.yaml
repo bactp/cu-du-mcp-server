@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cu-du-mcp-sa
+  namespace: cu-du-mcp-server
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cu-du-mcp-role
+  namespace: cu-du-mcp-server
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cu-du-mcp-binding
+  namespace: cu-du-mcp-server
+subjects:
+  - kind: ServiceAccount
+    name: cu-du-mcp-sa
+    namespace: cu-du-mcp-server
+roleRef:
+  kind: Role
+  name: cu-du-mcp-role
+  apiGroup: rbac.authorization.k8s.io

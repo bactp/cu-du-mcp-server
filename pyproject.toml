@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "cu-du-mcp-server"
+version = "1.0.0"
+description = "MCP server for CU-DU reconfiguration"
+authors = ["Your Name <your@email.com>"]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+fastmcp = "^2.2.0"
+pyyaml = "^6.0"
+kubernetes = "^29.0.0"
+requests = "^2.31"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.build_system"

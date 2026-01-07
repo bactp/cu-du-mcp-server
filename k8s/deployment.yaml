@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cu-du-mcp-server
+  namespace: cu-du-mcp-server
+  labels:
+    app: cu-du-mcp-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cu-du-mcp-server
+  template:
+    metadata:
+      labels:
+        app: cu-du-mcp-server
+    spec:
+      serviceAccountName: cu-du-mcp-sa
+      containers:
+      - name: mcp
+        image: ghcr.io/yourorg/cu-du-mcp-server:REPLACE_ME
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        env:
+        - name: CU_DU_HELPERS_BINARY
+          value: /app/helpers/cu-du-helpers

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Virtualenv
+.env
+
+# Editor
+.vscode/
+
+# Build
+dist/
+build/
+
+# kmcp metadata
+.kmcp/
+
+# Helpers binary
+helpers/cu-du-helpers

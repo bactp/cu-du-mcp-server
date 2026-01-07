@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: NFDeployment
+metadata:
+    annotations:
+        updatedIPs: '{"eth0":"192.0.2.5"}'
+    name: sample-nf
+spec:
+    template:
+        spec:
+            containers: []
